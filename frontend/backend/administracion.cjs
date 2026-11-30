@@ -7,6 +7,7 @@ function createAdministracion(pool, requireAuth) {
   const router = express.Router();
 
   router.use(requireAuth, permitirRoles('Administrador'));
+  router.use('/enfermeria', require('./historial-enfermeria.cjs').crearHistorialEnfermeria(pool));
 
   router.use((_req, res, next) => {
     res.set('Cache-Control', 'no-store');

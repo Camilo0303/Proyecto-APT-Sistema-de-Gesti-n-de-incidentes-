@@ -10,6 +10,7 @@ const administrador = [
   ['Técnicos en turno', '/administrador?seccion=turnos', '◷'],
   ['Correos autorizados', '/administrador?seccion=correos', '@'],
   ['Historial de incidencias', '/administrador?seccion=historial', '☷'],
+  ['Historial de Enfermería', '/administrador?seccion=enfermeria', '+'],
   ['Salas y códigos QR', '/administrador?seccion=salas', '▦'],
 ];
 const enfermeria = [

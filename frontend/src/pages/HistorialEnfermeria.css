@@ -1,0 +1,6 @@
+.he-filtros { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; padding:20px; background:#f5f8fd; border-radius:12px; }
+.he-filtros label { display:flex; flex-direction:column; gap:8px; font-weight:600; }
+.he-filtros input,.he-filtros select { width:100%; min-width:0; padding:12px; border:1px solid #cbd8ed; border-radius:8px; background:white; color:#173c78; font:inherit; }
+.he-filtros p { grid-column:1/-1; margin:0; font-size:.9rem; }
+.he-filtros .ad-historial-controles { align-items:end; margin:0; flex-wrap:wrap; }
+@media(max-width:800px) { .he-filtros {grid-template-columns:1fr;} }

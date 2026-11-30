@@ -26,7 +26,10 @@ export default function Panico() {
       api('/emergencias/catalogos'),
       api(`/incidencias/sala-qr?codigo=${encodeURIComponent(codigo)}`),
     ]).then(([catalogos, respuesta]) => {
-      if (vigente) { setTipos(catalogos.tipos); setUbicacion({ codigo, sala: respuesta.sala }); }
+      if (vigente) {
+        setTipos(catalogos.tipos.filter(t => t.nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase() !== 'evacuacion'));
+        setUbicacion({ codigo, sala: respuesta.sala });
+      }
     }).catch(e => { if (vigente) setError(e.message); });
     return () => { vigente = false; };
   }, [codigo]);

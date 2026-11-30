@@ -6,9 +6,11 @@ import SalasQR from './SalasQR';
 import HistorialAdministracion from './HistorialAdministracion';
 import DashboardAdministracion from './DashboardAdministracion';
 import TecnicosEnTurno from './TecnicosEnTurno';
+import HistorialEnfermeria from './HistorialEnfermeria';
 import './Administrador.css';
 
 const opciones = [
+  { id: 'enfermeria', icono: '+', titulo: 'Historial de Enfermería', descripcion: 'Consulta las alertas y la trazabilidad de sus atenciones.', color: 'verde' },
   { id: 'turnos', icono: '◷', titulo: 'Técnicos en turno', descripcion: 'Consulta quién está disponible y cuándo termina su turno.', color: 'verde' },
   { id: 'dashboard', icono: '▥', titulo: 'Dashboard', descripcion: 'Analiza las incidencias y exporta datos para Power BI.', color: 'azul' },
   {
@@ -424,6 +426,7 @@ export default function Administrador() {
             {seccion === 'dashboard' && <DashboardAdministracion />}
             {seccion === 'correos' && <CorreosAutorizados />}
             {seccion === 'historial' && <HistorialAdministracion />}
+            {seccion === 'enfermeria' && <HistorialEnfermeria />}
             {seccion === 'salas' && <SalasQR />}
           </div>
         )}
