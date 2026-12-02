@@ -18,7 +18,14 @@ function createEmergencias(pool, requireAuth) {
     JOIN usuarios u ON u.id_usuario=a.id_usuario
     LEFT JOIN usuarios r ON r.id_usuario=a.atendida_por`;
   router.get('/catalogos', permitirRoles('Profesor'), async (_req,res,next) => {
-    try { const [tipos] = await pool.execute('SELECT id_tipo_emergencia,nombre FROM tipos_emergencia ORDER BY id_tipo_emergencia'); res.json({tipos}); }
+    try {
+      const [tipos] = await pool.execute('SELECT id_tipo_emergencia,nombre FROM tipos_emergencia ORDER BY id_tipo_emergencia');
+      const [salas] = await pool.execute(`SELECT s.id_sala,s.codigo_qr,
+        CONCAT(e.nombre,' / Piso ',p.numero_piso,' / ',COALESCE(s.codigo_sala,''),' - ',s.nombre) AS nombre
+        FROM salas s JOIN pisos p ON p.id_piso=s.id_piso JOIN edificios e ON e.id_edificio=p.id_edificio
+        WHERE s.activo=1 ORDER BY e.nombre,p.numero_piso,s.codigo_sala,s.nombre`);
+      res.json({tipos,salas});
+    }
     catch(e) { next(e); }
   });
   router.get('/mias', permitirRoles('Profesor'), async (req,res,next) => {

@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Html5Qrcode, Html5QrcodeSupportedFormats } from 'html5-qrcode';
 import { api } from '../data/api';
+import SalaManualEmergencia from '../components/SalaManualEmergencia';
+import './Emergencias.css';
 import './EscanearQR.css';
 
 export default function EscanearQR() {
@@ -407,6 +409,7 @@ export default function EscanearQR() {
 
         {error && <p role="alert">{error}</p>}
 
+        {emergencia && <SalaManualEmergencia />}
         {!emergencia && <details className="qr-manual" onToggle={e => { const abierto = e.currentTarget.open; setManualAbierto(abierto); if (abierto) { setErrorSalas(''); setSalas(null); } }}>
           <summary>No puedo escanear el QR: seleccionar sala manualmente</summary>
           <p>Si la cámara no abre o el código no se reconoce, selecciona la sala donde ocurre el problema.</p>

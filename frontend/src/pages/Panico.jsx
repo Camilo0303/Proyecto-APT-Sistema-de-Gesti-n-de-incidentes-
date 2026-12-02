@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../data/api';
 import BotonMantener from '../components/BotonMantener';
+import SalaManualEmergencia from '../components/SalaManualEmergencia';
 import './Emergencias.css';
 
 export default function Panico() {
@@ -59,7 +60,7 @@ export default function Panico() {
   const seguimiento = mias.find(a => a.id_alerta === resultado?.id_alerta);
   return <main className="emergencias panico-rapido">
     <Link className="panico-volver" to="/profesor">← Volver al inicio</Link>
-    <header className="panico-encabezado"><span className="panico-simbolo" aria-hidden="true">!</span><h1>Alerta a Enfermería</h1><p>Escanea la sala, elige lo ocurrido y envía la alerta.</p></header>
+    <header className="panico-encabezado"><span className="panico-simbolo" aria-hidden="true">!</span><h1>Alerta a Enfermería</h1><p>Identifica la sala, elige lo ocurrido y envía la alerta.</p></header>
     {error && <p role="alert" className="em-error">{error}</p>}
     {resultado ? <section className="panico-resultado" role="status">
       <span className="panico-completado" aria-hidden="true">✓</span>
@@ -69,12 +70,13 @@ export default function Panico() {
       {errorEstado && <p role="alert">No se pudo actualizar el estado: {errorEstado}</p>}
       <p className="panico-nota">El registro no confirma por sí solo que Enfermería la haya visto.</p>
     </section> : <>
-      <ol className="panico-pasos" aria-label="Pasos para enviar una alerta"><li className={!sala ? 'panico-paso-activo' : ''}>1. Escanear sala</li><li className={sala ? 'panico-paso-activo' : ''}>2. Elegir y alertar</li></ol>
+      <ol className="panico-pasos" aria-label="Pasos para enviar una alerta"><li className={!sala ? 'panico-paso-activo' : ''}>1. Identificar sala</li><li className={sala ? 'panico-paso-activo' : ''}>2. Elegir y alertar</li></ol>
       {!sala ? <section className="panico-escanear">
         <h2>Primero identifica la sala</h2><p>El QR permite enviar la ubicación correcta a Enfermería.</p>
         {codigo && !error && <p role="status">Comprobando la sala…</p>}
         <Link className="panico-escanear-boton" to="/escanear?destino=emergencia">Escanear QR de la sala</Link>
         <p className="panico-nota">No se envía ninguna alerta al escanear.</p>
+        <SalaManualEmergencia />
       </section> : <form onSubmit={e => e.preventDefault()}>
         <section className="panico-sala"><span>SALA IDENTIFICADA</span><h2>{sala.codigo_sala || sala.nombre}</h2><p>{sala.nombre}</p><strong>Edificio {sala.edificio} · Piso {sala.piso}</strong>{!enviando && <Link to="/escanear?destino=emergencia">Cambiar sala</Link>}</section>
         <label htmlFor="panico-tipo">¿Qué está ocurriendo?</label>

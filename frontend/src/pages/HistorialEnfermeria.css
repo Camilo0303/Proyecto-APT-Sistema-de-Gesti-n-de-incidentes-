@@ -3,4 +3,7 @@
 .he-filtros input,.he-filtros select { width:100%; min-width:0; padding:12px; border:1px solid #cbd8ed; border-radius:8px; background:white; color:#173c78; font:inherit; }
 .he-filtros p { grid-column:1/-1; margin:0; font-size:.9rem; }
 .he-filtros .ad-historial-controles { align-items:end; margin:0; flex-wrap:wrap; }
+.he-seguimiento { width:min(760px,calc(100vw - 32px)); max-height:85dvh; overflow:auto; box-sizing:border-box; padding:28px; border:1px solid #dce5f1; border-radius:16px; color:#173c78; background:white; }
+.he-seguimiento::backdrop { background:rgb(16 44 70 / 55%); }
+.he-seguimiento p { overflow-wrap:anywhere; white-space:pre-wrap; }
 @media(max-width:800px) { .he-filtros {grid-template-columns:1fr;} }

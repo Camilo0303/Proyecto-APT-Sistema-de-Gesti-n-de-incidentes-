@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { api } from '../data/api';
 import './HistorialAdministracion.css';
 import './HistorialEnfermeria.css';
@@ -16,6 +16,10 @@ export default function HistorialEnfermeria() {
   const [id, setId] = useState(null);
   const [detalle, setDetalle] = useState(null);
   const [errorDetalle, setErrorDetalle] = useState('');
+  const modal = useRef(null);
+  useEffect(() => {
+    if (id !== null && !modal.current?.open) modal.current?.showModal();
+  }, [id]);
   useEffect(() => {
     let vigente = true;
     setErrorCatalogos('');
@@ -62,13 +66,13 @@ export default function HistorialEnfermeria() {
         <tbody>{datos.alertas.map(a => <tr key={a.id_alerta}>
           <td><strong>AL-{String(a.id_alerta).padStart(4, '0')}</strong><br />{a.fecha}</td><td>{a.codigo_sala}<br />{a.sala}</td>
           <td>{a.tipo}<p>{a.descripcion || 'Sin descripción inicial'}</p></td><td>{a.profesor}</td><td>{a.estado}</td><td>{a.responsable || 'Sin responsable'}</td>
-          <td><button type="button" onClick={() => setId(a.id_alerta)}>Ver trazabilidad</button></td>
+          <td><button type="button" onClick={() => { setDetalle(null); setErrorDetalle(''); setId(a.id_alerta); }}>Ver trazabilidad</button></td>
         </tr>)}</tbody>
       </table></div>}
       <div className="ad-historial-controles"><button type="button" disabled={pagina <= 1} onClick={() => setPagina(p => p - 1)}>Anterior</button><button type="button" disabled={pagina >= datos.paginas} onClick={() => setPagina(p => p + 1)}>Siguiente</button></div>
     </>}
-    {id !== null && <section className="ad-historial-detalle" aria-live="polite">
-      <div className="ad-historial-cabecera"><h3>Trazabilidad de alerta #{id}</h3><button type="button" onClick={() => setId(null)}>Cerrar seguimiento</button></div>
+    {id !== null && <dialog ref={modal} className="he-seguimiento" aria-labelledby="he-seguimiento-titulo" onCancel={() => setId(null)} onClose={() => setId(null)}>
+      <div className="ad-historial-cabecera"><h3 id="he-seguimiento-titulo">Trazabilidad de alerta #{id}</h3><button type="button" onClick={() => setId(null)} autoFocus>Cerrar seguimiento</button></div>
       {errorDetalle ? <p role="alert">{errorDetalle}</p> : !detalle ? <p>Cargando movimientos…</p> : <>
         <p><strong>Descripción inicial:</strong> {detalle.alerta.descripcion || 'Sin descripción'}</p>
         {!detalle.historial.length ? <p>No hay movimientos registrados para esta alerta.</p> : <ol className="ad-historial-movimientos">{detalle.historial.map(h => <li key={h.id_historial_alerta}>
@@ -76,6 +80,6 @@ export default function HistorialEnfermeria() {
           <p>{h.fecha} · {h.realizado_por || 'Sin usuario registrado'}</p><p>{h.comentario || 'Sin observación registrada'}</p>
         </li>)}</ol>}
       </>}
-    </section>}
+    </dialog>}
   </section>;
 }
